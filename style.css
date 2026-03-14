@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #1f1f1f;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page {
+  width: min(100vw, 1200px);
+  padding: 20px;
+  text-align: center;
+}
+
+.play-btn {
+  margin-top: 20px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 4px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.play-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scene.paused *,
+.scene.paused .glass,
+.scene.paused .glass::before,
+.scene.paused .glass::after {
+  animation-play-state: paused;
+}
+
+.person {
+  position: relative;
+  transform-origin: center center;
+}
+
+.sasha {
+  animation: head-bounce 0.5s ease-in-out infinite;
+}
+
+.dmitry,
+.vitali,
+.vika,
+.sasha {
+  z-index: 8;
+}
+
+.dmitry,
+.vitali {
+  animation: head-tilt 0.5s ease-in-out infinite;
+}
+
+.vika {
+  animation: head-bounce-sm 0.5s ease-in-out infinite;
+}
+
+.cloth,
+.bashka,
+.red-jacket,
+.scene__bottom,
+.scene__top {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+}
+
+.cloth {
+  z-index: 3;
+  animation: cloth-bounce 0.5s ease-in-out infinite;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 607;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.red-jacket {
+  z-index: 8;
+  animation: cloth-bounce 0.5s ease-in-out infinite;
+}
+
+.scene__bottom,
+.scene__top {
+  object-fit: cover;
+}
+
+.scene__bottom {
+  z-index: 1;
+}
+
+.scene__top {
+  z-index: 10;
+  pointer-events: none;
+}
+
+.glass {
+  position: absolute;
+  z-index: 9;
+  overflow: hidden;
+  border-radius: 26px;
+  right: 0;
+  left: 0;
+  top: 17%;
+  height: 60%;
+  animation-delay: 0s;
+  animation: glass-cycle 15s ease-in-out infinite alternate;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.06) 14%,
+      rgba(80, 95, 110, 0.08) 45%,
+      rgba(20, 25, 35, 0.20) 100%);
+  backdrop-filter: blur(7px) brightness(0.92) saturate(0.9);
+  -webkit-backdrop-filter: blur(7px) brightness(0.92) saturate(0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.16),
+    inset 0 0 22px rgba(255, 255, 255, 0.03);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.10) 18%,
+      rgba(255, 255, 255, 0) 34%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08), transparent 22%),
+    radial-gradient(circle at 70% 55%, rgba(255, 255, 255, 0.06), transparent 18%),
+    radial-gradient(circle at 50% 85%, rgba(0, 0, 0, 0.10), transparent 24%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes glass-cycle {
+  0% {
+    transform: translateY(0%);
+  }
+
+  5% {
+    transform: translateY(0%);
+  }
+
+  33.333% {
+    transform: translateY(90%);
+  }
+
+  80% {
+    transform: translateY(90%);
+  }
+
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes cloth-bounce {
+  0%,
+  100% {
+    transform: translateY(-5px) scale(1);
+  }
+
+  50% {
+    transform: translateY(0) scale(1.01);
+  }
+}
+
+@keyframes head-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes head-bounce-sm {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes head-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  75% {
+    transform: rotate(2deg);
+  }
+}

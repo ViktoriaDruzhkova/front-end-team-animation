@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meme Animation</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <main class="page">
+    <div class="scene paused">
+      <img class="scene__bottom" src="./assets/background-bottom.jpg" alt="background bottom" />
+      <img class="bashka sasha" src="./assets/sasha.png" alt="Sasha" />
+      <img class="bashka vitali" src="./assets/vitali.png" alt="Vitali" />
+      <img class="bashka vika" src="./assets/vika.png" alt="Vika" />
+      <img class="bashka dmitry" src="./assets/dmitry.png" alt="Dmitry" />
+      <img class="cloth" src="./assets/cloth.png" alt="cloth" />
+      <img class="red-jacket" src="./assets/red-jacket.png" alt="cloth" />
+      <div class="glass"></div>
+      <img class="scene__top" src="./assets/background-top.png" alt="background top" />
+    </div>
+
+    <button class="play-btn" id="playBtn">&#9654;&#8195;Play</button>
+  </main>
+
+  <audio id="bgMusic" loop>
+    <source src="./assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const btn = document.getElementById('playBtn');
+    const audio = document.getElementById('bgMusic');
+    const scene = document.querySelector('.scene');
+    let playing = false;
+
+    btn.addEventListener('click', () => {
+      if (playing) {
+        audio.pause();
+        scene.classList.add('paused');
+        btn.textContent = '\u25B6\u2003Play';
+      } else {
+        audio.play();
+        scene.classList.remove('paused');
+        btn.textContent = '\u23F8\u2003Pause';
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+
+</html>
