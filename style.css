@@ -51,11 +51,6 @@ img {
   animation-play-state: paused;
 }
 
-.person {
-  position: relative;
-  transform-origin: center center;
-}
-
 .sasha {
   animation: head-bounce 0.5s ease-in-out infinite;
 }
@@ -67,9 +62,12 @@ img {
   z-index: 8;
 }
 
-.dmitry,
 .vitali {
   animation: head-tilt 0.5s ease-in-out infinite;
+}
+
+.dmitry {
+  animation: head-tilt-sm 0.5s ease-in-out infinite;
 }
 
 .vika {
@@ -196,11 +194,11 @@ img {
 @keyframes cloth-bounce {
   0%,
   100% {
-    transform: translateY(-5px) scale(1);
+    transform: translateY(-1px) scale(1);
   }
 
   50% {
-    transform: translateY(0) scale(1.01);
+    transform: translateY(0) scale(1.005);
   }
 }
 
@@ -211,7 +209,7 @@ img {
   }
 
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
   }
 }
 
@@ -233,7 +231,7 @@ img {
   }
 
   25% {
-    transform: rotate(-2deg);
+    transform: rotate(-1deg);
   }
 
   50% {
@@ -241,6 +239,26 @@ img {
   }
 
   75% {
-    transform: rotate(2deg);
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes head-tilt-sm {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-0.5deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  75% {
+    transform: rotate(0.5deg);
   }
 }
